@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MH Wilds Loadout Optimizer</title>
+  <meta name="theme-color" content="#111418">
+  <script>
+    // Resolve the theme before first paint: the saved choice, else the browser's.
+    try {
+      const t = localStorage.getItem("mhwilds-loadout-theme");
+      document.documentElement.dataset.theme = t === "light" || t === "dark" ? t
+        : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    } catch {}
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css?v=__BUILD__">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img class="brand-icon" src="icon-192.png" alt=""><span class="brand-name"></span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="topbar-right" id="topRight"></div>
+  </header>
+  <main id="page"><div class="boot"><span class="spinner"></span></div></main>
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast"></div>
+  <script src="i18n.js?v=__BUILD__"></script>
+  <script src="app.js?v=__BUILD__" type="module"></script>
+</body>
+</html>
