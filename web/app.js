@@ -883,7 +883,7 @@ function renderResults() {
   if (res?.cancelled) kids.push(h("div", { class: "banner" }, tr("搜索已停止，以下为停止前找到的结果（不保证最优）。")));
   if (res?.relaxed) kids.push(relaxedBanner(res));
   if (!hasActiveSkills()) {
-    kids.push(h("div", { class: "empty" }, tr("选择武器并添加技能。")));
+    kids.push(h("div", { class: "empty" }, h("img", { class: "empty-cat cat-art", src: "cat.png", alt: "" }), h("div", null, tr("选择武器并添加技能。"))));
   } else if (res?.builds?.length) {
     kids.push(resultsTable(res));
   } else if (res && !res.error && !R.running) {
@@ -1750,7 +1750,7 @@ function openAbout() {
   openModal({
     title: tr("关于荒野配装器"), narrow: true,
     body: (el) => el.append(h("div", { class: "about" },
-      h("img", { class: "about-icon", src: "icon-512.png", alt: "" }),
+      h("img", { class: "about-icon cat-art", src: "cat.png", alt: "" }),
       h("p", null, tr("在你设定的条件下找出最优配装：先满足所有「必须」技能，再按排序依据逐项比较。")),
       h("h4", null, tr("数据版本")),
       h("p", null, m.fetched
@@ -1937,6 +1937,21 @@ function settled(wait) {
 
 // ---------- init ----------
 
+// watchForUpdate offers a reload once a newly deployed version has taken over
+// from the one that served this page.
+function watchForUpdate() {
+  const sw = navigator.serviceWorker;
+  if (!sw?.controller) return; // first visit: nothing older is running
+  sw.addEventListener("controllerchange", () => {
+    if (document.querySelector(".update-notice")) return;
+    const notice = h("div", { class: "update-notice", role: "status" },
+      h("span", { class: "grow" }, tr("新版本已就绪")),
+      h("button", { class: "btn primary", onClick: () => location.reload() }, tr("刷新")),
+      h("button", { class: "icon-btn", title: tr("关闭"), onClick: () => notice.remove() }, "✕"));
+    document.body.append(notice);
+  });
+}
+
 async function init() {
   applyTheme();
   lightQuery.addEventListener("change", applyTheme);
@@ -1947,6 +1962,7 @@ async function init() {
   if (HOSTED) {
     engine = wasmEngine;
     wasmEngine.start(data);
+    watchForUpdate();
   }
   const [dataText, user] = await Promise.all([data, store.load()]);
   D = JSON.parse(dataText);

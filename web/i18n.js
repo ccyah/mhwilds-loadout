@@ -268,6 +268,8 @@ const STRINGS = {
   "载入这套配装的武器、技能和排序，重新搜索": { en: "Load this build's weapons, skills, and sort order, and search again", "zh-Hant": "載入這套配裝的武器、技能和排序，重新搜尋" },
   "用此条件搜索": { en: "Search with these", "zh-Hant": "用此條件搜尋" },
   "关闭": { en: "Close", "zh-Hant": "關閉" },
+  "新版本已就绪": { en: "A new version is ready", "zh-Hant": "新版本已就緒" },
+  "刷新": { en: "Reload", "zh-Hant": "重新整理" },
   "点击重命名": { en: "Click to rename", "zh-Hant": "點擊重新命名" },
   "载入当时的武器、技能和排序，重新搜索": { en: "Load the weapons, skills, and sort order used then, and search again", "zh-Hant": "載入當時的武器、技能和排序，重新搜尋" },
   "删除「{name}」？": { en: "Delete “{name}”?", "zh-Hant": "刪除「{name}」？" },

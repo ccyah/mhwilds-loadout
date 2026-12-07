@@ -1,3 +1,5 @@
+<p align="center"><img src="web/icon-512.png" width="160" alt=""></p>
+
 # MH Wilds Loadout Optimizer
 
 A small build search tool for Monster Hunter Wilds. Pick the skills you want, and it looks for the

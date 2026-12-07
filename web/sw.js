@@ -9,7 +9,7 @@ const VERSIONED = [
   "i18n.js", "app.js", "style.css", "worker.js", "wasm_exec.js", "solver.wasm.gz",
   ...LOCALES.map((l) => `data-${l}.json`),
 ].map((f) => `${f}?v=${BUILD}`);
-const UNVERSIONED = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const UNVERSIONED = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "cat.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
